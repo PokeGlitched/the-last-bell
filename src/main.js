@@ -50,3 +50,7 @@ function createPlatform(x, y, width, height) {
         k.color(75, 80, 95),
     ])
 }
+
+createPlatform(60, 390, 200, 40);
+createPlatform(100, 360, 200, 40);
+createPlatform(140, 330, 200, 40);
