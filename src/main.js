@@ -40,3 +40,13 @@ k.onKeyPress(["space", "up"], () => {
     }
 })
 
+
+function createPlatform(x, y, width, height) {
+    k.add([
+        k.rect(width, height),
+        k.pos(x, y),
+        k.area(),
+        k.body({isStatic: true}),
+        k.color(75, 80, 95),
+    ])
+}
