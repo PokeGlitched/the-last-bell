@@ -25,3 +25,11 @@ const player = k.add([
     k.body({jumpForce: 500}),
     k.color(190, 190, 185)
 ])
+
+player.onUpdate(() => {
+    if (k.isKeyDown("left")) {
+        player.move(k.LEFT, 220)
+    } else if (k.isKeyDown("right")) {
+        player.move(k.RIGHT, 220)
+    }
+})
