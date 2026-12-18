@@ -8,3 +8,4 @@ const k = kaplay({
     debug: true,
 });
 
+k.setGravity(1150)
