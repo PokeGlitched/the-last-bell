@@ -33,3 +33,9 @@ player.onUpdate(() => {
         player.move(k.RIGHT, 220)
     }
 })
+
+k.onKeyPress("space", () => {
+    if (player.isGrounded()) {
+        player.jump()
+    }
+})
