@@ -17,3 +17,11 @@ k.add([
     k.body({isStatic: true}),
     k.color(45, 47, 55)
 ])
+
+const player = k.add([
+    k.rect(28, 42),
+    k.pos(100, 400),
+    k.area(),
+    k.body({jumpForce: 500}),
+    k.color(190, 190, 185)
+])
