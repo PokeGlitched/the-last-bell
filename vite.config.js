@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 export default defineConfig(({ mode }) => ({
     // Paths like the script src will be relative in the output index.html
     // Recommended when publishing on sites like itch.io
-    base: "./",
+    base: "/the-last-bell/",
     server: {
         port: 3001,
     },
