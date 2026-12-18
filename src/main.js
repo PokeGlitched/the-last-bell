@@ -1,7 +1,7 @@
 import kaplay from "kaplay"
 
 const horzSpeed = 150
-const jumpForce = 500
+const jumpForce = 250
 const gravity = 1150
 
 const k = kaplay({
@@ -23,7 +23,7 @@ k.add([
 ])
 
 const player = k.add([
-    k.rect(28, 42),
+    k.rect(28, 28),
     k.pos(100, 400),
     k.area(),
     k.body({jumpForce: jumpForce}),
