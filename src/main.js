@@ -1,11 +1,42 @@
-import kaplay from "kaplay";
-// import "kaplay/global"; // uncomment if you want to use without the k. prefix
+import kaplay from "https://unpkg.com"
 
-const k = kaplay();
+const k = kaplay({
+    width: 1280,
+    height: 720,
+    letterbox: true,
+    background: [15, 16, 20],
+    debug: true,
+});
 
-k.loadRoot("./"); // A good idea for Itch.io publishing later
-k.loadSprite("bean", "sprites/bean.png");
+k.setGravity(1150)
 
-k.add([k.pos(120, 80), k.sprite("bean")]);
+k.add([
+    k.rect(1280, 40),
+    k.pos(0, 500),
+    k.area(),
+    k.body({isStatic: true}),
+    k.color(45, 47, 55)
+])
 
-k.onMousePress(() => k.addKaboom(k.mousePos()));
+const player = k.add([
+    k.rect(28, 42),
+    k.pos(100, 400),
+    k.area(),
+    k.body({jumpForce: 500}),
+    k.color(190, 190, 185)
+])
+
+player.onUpdate(() => {
+    if (k.isKeyDown("left")) {
+        player.move(k.LEFT, 220)
+    } else if (k.isKeyDown("right")) {
+        player.move(k.RIGHT, 220)
+    }
+})
+
+k.onKeyPress("space", () => {
+    if (player.isGrounded()) {
+        player.jump()
+    }
+})
+
