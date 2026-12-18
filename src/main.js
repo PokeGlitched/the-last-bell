@@ -1,4 +1,4 @@
-import kaplay from "https://unpkg.com"
+import kaplay from "kaplay"
 
 const k = kaplay({
     width: 1280,
