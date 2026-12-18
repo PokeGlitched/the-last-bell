@@ -39,3 +39,4 @@ k.onKeyPress("space", () => {
         player.jump()
     }
 })
+
