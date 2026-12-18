@@ -1,8 +1,8 @@
 import kaplay from "kaplay"
 
 const horzSpeed = 150
-const jumpForce = 250
-const gravity = 1150
+const jumpForce = 400
+const gravity = 1100
 
 const k = kaplay({
     width: 1280,
@@ -38,7 +38,7 @@ player.onUpdate(() => {
     }
 })
 
-k.onKeyPress(["space", "up"], () => {
+k.onKeyPress(["space", "w", "up"], () => {
     if (player.isGrounded()) {
         player.jump()
     }
