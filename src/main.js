@@ -1,5 +1,9 @@
 import kaplay from "kaplay"
 
+const horzSpeed = 150
+const jumpForce = 500
+const gravity = 1150
+
 const k = kaplay({
     width: 1280,
     height: 720,
@@ -8,7 +12,7 @@ const k = kaplay({
     debug: true,
 });
 
-k.setGravity(1150)
+k.setGravity(gravity)
 
 k.add([
     k.rect(1280, 40),
@@ -22,15 +26,15 @@ const player = k.add([
     k.rect(28, 42),
     k.pos(100, 400),
     k.area(),
-    k.body({jumpForce: 500}),
+    k.body({jumpForce: jumpForce}),
     k.color(190, 190, 185)
 ])
 
 player.onUpdate(() => {
     if (k.isKeyDown(["left", "a"])) {
-        player.move(-220, 0)
+        player.move(-horzSpeed, 0)
     } else if (k.isKeyDown(["right", "d"])) {
-        player.move(220, 0)
+        player.move(horzSpeed, 0)
     }
 })
 
