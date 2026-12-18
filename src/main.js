@@ -20,8 +20,8 @@ const k = kaplay({
 k.setGravity(gravity)
 
 k.add([
-    k.rect(1280, 40),
-    k.pos(0, 500),
+    k.rect(canvas.width, 40),
+    k.pos(0, 0),
     k.area(),
     k.body({isStatic: true}),
     k.color(45, 47, 55)
