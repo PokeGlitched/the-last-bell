@@ -3,10 +3,15 @@ import kaplay from "kaplay"
 const horzSpeed = 150
 const jumpForce = 400
 const gravity = 1100
+const canvas = {
+    width: 1280,
+    height: 720
+}
+
 
 const k = kaplay({
-    width: 1280,
-    height: 720,
+    width: canvas.width,
+    height: canvas.height,
     letterbox: true,
     background: [15, 16, 20],
     debug: true,
@@ -58,3 +63,8 @@ function createPlatform(x, y, width, height) {
 createPlatform(60, 390, 200, 40);
 createPlatform(100, 360, 200, 40);
 createPlatform(140, 330, 200, 40);
+
+
+function createWorldBorder() {
+    if (player.pos.x <= )
+}
