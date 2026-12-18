@@ -27,14 +27,14 @@ const player = k.add([
 ])
 
 player.onUpdate(() => {
-    if (k.isKeyDown("left")) {
-        player.move(k.LEFT, 220)
-    } else if (k.isKeyDown("right")) {
-        player.move(k.RIGHT, 220)
+    if (k.isKeyDown(["left", "a"])) {
+        player.move(-220, 0)
+    } else if (k.isKeyDown(["right", "d"])) {
+        player.move(220, 0)
     }
 })
 
-k.onKeyPress("space", () => {
+k.onKeyPress(["space", "up"], () => {
     if (player.isGrounded()) {
         player.jump()
     }
