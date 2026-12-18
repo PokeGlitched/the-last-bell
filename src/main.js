@@ -66,5 +66,8 @@ createPlatform(140, 330, 200, 40);
 
 
 function createWorldBorder() {
-    if (player.pos.x <= )
+    if (player.pos.x <= 0 ||
+        player.pos.x + player.width >= canvas.width) {
+            player.vel.x = 0
+    }
 }
