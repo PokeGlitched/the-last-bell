@@ -14,3 +14,13 @@ Dedicated to BRMS class of '26 (it was peak)
 ## Tech
 - Made in HTML/CSS/JS
 - Run by going to https://pokeglitched.github.io/the-last-bell
+
+## AI Declaration
+In this project, I used AI to ...
+- teach me KAPLAY (first time).
+- make tutorial to teach me KAPLAY.
+- debug code / check broken functions.
+
+DISCLAIMER(S)
+- During my first hour of coding, I wasn't really paying attention to what I was coding and realized that about 20 mins(?) of my coding was really just copying AI - feel free to deflate.
+- After that incident, I never copied fully AI-generated code again.
