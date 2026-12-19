@@ -68,6 +68,7 @@ function createPlatform(x, y, width, height) {
         k.area(),
         k.body({isStatic: true}),
         k.color(75, 80, 95),
+        "platform"
     ])
 }
 
@@ -81,6 +82,11 @@ const endZone = k.add([
 ])
 
 endZone.onCollide("player", () => {
+    
+    let allPlats = k.get("platform")
+    for (let i = 0; i < allPlats.length; i++) {
+        allPlats[i].destroy()
+    }
     currentLevel += 1
     loadLevel()
 })
