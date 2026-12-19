@@ -69,9 +69,9 @@ const platformBox = 40
 // createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
 // createPlatform(canvas.width / 2, canvas.height - 64 - 40, 40, 64);
 
-for (let i = 1; i < levelData.length + 1; i++) {
-    for (let j = 1; j < levelData[i - 1][j - 1].length; j++) {
-        let currentChar = levelData[i - 1][j - 1]
+for (let i = 0; i < levelData.length; i++) {
+    for (let j = 0; j < levelData[i][j].length; j++) {
+        let currentChar = levelData[i][j]
         if (currentChar === "#") {
             createPlatform(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
