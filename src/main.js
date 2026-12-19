@@ -2,8 +2,6 @@
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
-import { inherits } from "util"
-
 const allLevels = [level1, level2]
 let levelData = []
 
