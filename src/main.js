@@ -106,6 +106,8 @@ function loadEndScreen() {
         k.pos(0, 330),
         k.color(75, 80, 95),
     ])
+    endZone.pos = k.vec2(-endZone.width - 10, 0)
+    player.pos = k.vec2(0, canvas.height + 10)
 }
 
 // createPlatform(60, 390, 200, 40);
