@@ -1,3 +1,4 @@
+//#region imports, levels, consts
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
@@ -18,7 +19,8 @@ const canvas = {
     width: 1280,
     height: 720
 }
-
+//#endregion
+//#region kaplay stuff
 const k = kaplay({
     width: canvas.width,
     height: canvas.height,
@@ -45,7 +47,8 @@ const player = k.add([
     k.color(190, 190, 185),
     "player"
 ])
-
+//#endregion
+//#region movement
 player.onUpdate(() => {
     if (k.isKeyDown(["left", "a"])) {
         player.move(-horzSpeed, 0)
@@ -59,8 +62,8 @@ k.onKeyPress(["space", "w", "up"], () => {
         player.jump()
     }
 })
-
-
+//#endregion
+//#region plat and endzone
 function createPlatform(x, y, width, height) {
     k.add([
         k.rect(width, height),
@@ -80,7 +83,8 @@ const endZone = k.add([
     k.area(),
     k.color(184, 92, 92),
 ])
-
+//#endregion
+//#region level maker
 function loadEndScreen() {
     console.log("you win good job")
 }
@@ -118,7 +122,8 @@ endZone.onCollide("player", () => {
     }
     
 })
-
+//#endregion
+//#region update
 k.onUpdate(() => {
     if (player.pos.x < 0) {
         player.pos.x = 0
@@ -130,3 +135,4 @@ k.onUpdate(() => {
         player.vel.x = 0
     }
 })
+//#endregion
