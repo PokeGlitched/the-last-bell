@@ -75,7 +75,7 @@ for (let i = 1; i < levelData.length + 1; i++) {
         if (currentChar === "#") {
             createPlatform(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
-            player.pos(j * 40, i * 40)
+            player.pos = k.vec2(j * 40, i * 40)
         }
     }
 }
