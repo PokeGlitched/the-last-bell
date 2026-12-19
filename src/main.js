@@ -10,7 +10,7 @@ for (let i = 0; i < allLevels.length; i++) {
     levelData.append(currentLevelData)
 }
 
-let currentLevel = 1
+let currentLevel = 0
 const horzSpeed = 150
 const jumpForce = 500
 const gravity = 1200
@@ -81,6 +81,8 @@ const endZone = k.add([
 ])
 
 endZone.onCollide("player", () => {
+    currentLevel += 1
+    loadLevel()
 })
 
 // createPlatform(60, 390, 200, 40);
@@ -88,9 +90,10 @@ endZone.onCollide("player", () => {
 // createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
 // createPlatform(canvas.width / 2, canvas.height - 64 - 40, 40, 64);
 
-for (let i = 0; i < levelData.length; i++) {
-    for (let j = 0; j < levelData[i].length; j++) {
-        let currentChar = levelData[i][j]
+function loadLevel() {
+    for (let i = 0; i < levelData[currentLevel].length; i++) {
+    for (let j = 0; j < levelData[currentLevel][i].length; j++) {
+        let currentChar = levelData[currentLevel][i][j]
         if (currentChar === "o") {
             createPlatform(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
@@ -99,7 +102,9 @@ for (let i = 0; i < levelData.length; i++) {
             endZone.pos = k.vec2(j * 40, i * 40)
         }
     }
-}
+}}
+
+loadLevel()
 
 k.onUpdate(() => {
     if (player.pos.x < 0) {
