@@ -81,16 +81,20 @@ const endZone = k.add([
     k.color(184, 92, 92),
 ])
 
+function loadEndScreen() {
+    console.log("you win good job")
+}
+
 endZone.onCollide("player", () => {
     let allPlats = k.get("platform")
     for (let i = 0; i < allPlats.length; i++) {
         allPlats[i].destroy()
     }
-    if () {
+    if (currentLevel === allLevels.length - 1) {
+        loadEndScreen()
+    } else {
         currentLevel += 1
         loadLevel()
-    } else {
-        loadEndScreen()
     }
     
 })
