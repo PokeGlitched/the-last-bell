@@ -69,7 +69,7 @@ const endZone = k.add([
     k.rect(40, 40),
     k.pos(100, 400),
     k.area(),
-    k.color(190, 190, 185),
+    k.color(184, 92, 92),
 ])
 
 endZone.onCollide("player", () => {
