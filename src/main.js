@@ -82,7 +82,6 @@ const endZone = k.add([
 ])
 
 endZone.onCollide("player", () => {
-    
     let allPlats = k.get("platform")
     for (let i = 0; i < allPlats.length; i++) {
         allPlats[i].destroy()
