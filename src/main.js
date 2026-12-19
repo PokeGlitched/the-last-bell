@@ -74,7 +74,16 @@ function createPlatform(x, y, width, height) {
     ])
 }
 
-const platformBox = 40
+function createKey(x, y, width, height){
+    k.add([
+        k.rect(width, height),
+        k.pos(x, y),
+        k.area(),
+        k.body({isStatic: true}),
+        k.color(255, 215, 0),
+        "key"
+    ])
+}
 
 const endZone = k.add([
     k.rect(40, 40),
@@ -149,6 +158,8 @@ function loadLevel() {
         let currentChar = levelData[currentLevel][i][j]
         if (currentChar === "o") {
             createPlatform(j * 40, i * 40, 40, 40)
+        } if (currentChar === "K") {
+            createKey(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
             player.pos = k.vec2(j * 40, i * 40)
         } else if (currentChar === "E") {
