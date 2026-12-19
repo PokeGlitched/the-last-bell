@@ -86,8 +86,13 @@ endZone.onCollide("player", () => {
     for (let i = 0; i < allPlats.length; i++) {
         allPlats[i].destroy()
     }
-    currentLevel += 1
-    loadLevel()
+    if () {
+        currentLevel += 1
+        loadLevel()
+    } else {
+        loadEndScreen()
+    }
+    
 })
 
 // createPlatform(60, 390, 200, 40);
