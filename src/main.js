@@ -21,13 +21,13 @@ const k = kaplay({
 
 k.setGravity(gravity)
 
-k.add([
-    k.rect(canvas.width, 40),
-    k.pos(0, canvas.height - 40),
-    k.area(),
-    k.body({isStatic: true}),
-    k.color(45, 47, 55)
-])
+// k.add([
+//    k.rect(canvas.width, 40),
+//    k.pos(0, canvas.height - 40),
+//    k.area(),
+//  k.body({isStatic: true}),
+//  k.color(45, 47, 55)
+// ])
 
 const player = k.add([
     k.rect(28, 28),
