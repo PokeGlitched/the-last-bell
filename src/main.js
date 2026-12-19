@@ -7,7 +7,7 @@ let levelData = []
 
 for (let i = 0; i < allLevels.length; i++) {
     let currentLevelData = allLevels[i].split("\n")
-    levelData.append(currentLevelData)
+    levelData.push(currentLevelData)
 }
 
 let currentLevel = 0
