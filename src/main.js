@@ -2,6 +2,7 @@
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
+import { inherits } from "util"
 
 const allLevels = [level1, level2]
 let levelData = []
@@ -95,6 +96,7 @@ function loadEndScreen() {
         }),
         k.pos(0, 250),
         k.color(190, 190, 185),
+        "endScreen"
     ])
     k.add([
         k.text("Thanks for playing The Last Bell! I hope you enjoyed! :)", {
@@ -105,6 +107,25 @@ function loadEndScreen() {
         }),
         k.pos(0, 330),
         k.color(75, 80, 95),
+        "endScreen"
+    ])
+    k.add([
+        k.rect(200, 60),
+        k.pos(540, 430),
+        k.area(),
+        k.color(75, 80, 95),
+        "endScreen"
+    ])
+    k.add([
+        k.text("Restart?", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: 200,
+        }),
+        k.color(190, 190, 185),
+        k.pos(540, 430),
+        "endScreen"
     ])
     endZone.pos = k.vec2(-endZone.width - 10, 0)
     player.pos = k.vec2(0, canvas.height + 10)
