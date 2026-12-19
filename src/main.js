@@ -34,7 +34,8 @@ const player = k.add([
     k.pos(100, 400),
     k.area(),
     k.body({jumpForce: jumpForce}),
-    k.color(190, 190, 185)
+    k.color(190, 190, 185),
+    "player"
 ])
 
 player.onUpdate(() => {
@@ -64,6 +65,17 @@ function createPlatform(x, y, width, height) {
 
 const platformBox = 40
 
+const endZone = k.add([
+    k.rect(40, 40),
+    k.pos(100, 400),
+    k.area(),
+    k.color(190, 190, 185),
+])
+
+endZone.onOverlap("player", () => {
+    console.log("levelbeaten")
+})
+
 // createPlatform(60, 390, 200, 40);
 // createPlatform(100, 360, 200, 40);
 // createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
@@ -76,6 +88,8 @@ for (let i = 0; i < levelData.length; i++) {
             createPlatform(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
             player.pos = k.vec2(j * 40, i * 40)
+        } else if (currentChar === "E") {
+            endZone.pos = k.vec2(j * 40, i * 40)
         }
     }
 }
