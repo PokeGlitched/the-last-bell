@@ -86,7 +86,61 @@ const endZone = k.add([
 //#region level maker
 
 function loadStartScreen() {
-    
+    k.add([
+        k.text("The Last Bell", {
+            size: 72,
+            letterSpacing: 8,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 250),
+        k.color(190, 190, 185),
+        "endScreen"
+    ])
+    k.add([
+        k.text("Made by taeprs. Open Source on Github", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 330),
+        k.color(75, 80, 95),
+        "endScreen"
+    ])
+    let restartBTN = k.add([
+        k.rect(200, 60, {radius: 10}),
+        k.pos(540, 410),
+        k.area(),
+        k.color(75, 80, 95),
+        "button",
+        "endScreen"
+    ])
+    k.onClick("button", () => {
+            let allendScreenMats = k.get("endScreen")
+            for (let i = 0; i < allendScreenMats.length; i++) {
+                allendScreenMats[i].destroy()
+            }
+            let allPlats = k.get("platform")
+            for (let i = 0; i < allPlats.length; i++) {
+                allPlats[i].destroy()
+            }
+            currentLevel = 0
+            loadLevel()
+        }),
+    k.add([
+        k.text("Restart?", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: 200,
+        }),
+        k.color(190, 190, 185),
+        k.pos(540, 430),
+        "endScreen"
+    ])
+    endZone.pos = k.vec2(-endZone.width - 10, 0)
+    player.pos = k.vec2(0, canvas.height + 10)
 }
 
 function loadLevel() {
