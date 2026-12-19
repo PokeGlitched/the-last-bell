@@ -113,13 +113,13 @@ function loadStartScreen() {
         k.pos(540, 410),
         k.area(),
         k.color(75, 80, 95),
-        "button",
+        "startButton",
         "startScreen"
     ])
-    k.onClick("button", () => {
-            let allendScreenMats = k.get("startScreen")
-            for (let i = 0; i < allendScreenMats.length; i++) {
-                allendScreenMats[i].destroy()
+    k.onClick("startButton", () => {
+            let allstartScreenMats = k.get("startScreen")
+            for (let i = 0; i < allstartScreenMats.length; i++) {
+                allstartScreenMats[i].destroy()
             }
             let allPlats = k.get("platform")
             for (let i = 0; i < allPlats.length; i++) {
@@ -185,10 +185,10 @@ function loadEndScreen() {
         k.pos(540, 410),
         k.area(),
         k.color(75, 80, 95),
-        "button",
+        "endButton",
         "endScreen"
     ])
-    k.onClick("button", () => {
+    k.onClick("endButton", () => {
             let allendScreenMats = k.get("endScreen")
             for (let i = 0; i < allendScreenMats.length; i++) {
                 allendScreenMats[i].destroy()
@@ -198,10 +198,10 @@ function loadEndScreen() {
                 allPlats[i].destroy()
             }
             currentLevel = 0
-            loadLevel()
+            loadStartScreen()
         }),
     k.add([
-        k.text("Restart?", {
+        k.text("Menu?", {
             size: 24,
             letterSpacing: 4,
             align: "center",
