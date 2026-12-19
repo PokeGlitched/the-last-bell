@@ -72,7 +72,7 @@ const platformBox = 40
 for (let i = 0; i < levelData.length; i++) {
     for (let j = 0; j < levelData[i].length; j++) {
         let currentChar = levelData[i][j]
-        if (currentChar === "#") {
+        if (currentChar === "o") {
             createPlatform(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
             player.pos = k.vec2(j * 40, i * 40)
