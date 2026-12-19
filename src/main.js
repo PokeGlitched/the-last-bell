@@ -72,7 +72,7 @@ const endZone = k.add([
     k.color(190, 190, 185),
 ])
 
-endZone.onOverlap("player", () => {
+endZone.onCollide("player", () => {
     console.log("levelbeaten")
 })
 
