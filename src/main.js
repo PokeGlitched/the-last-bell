@@ -116,7 +116,7 @@ function loadStartScreen() {
         "startButton",
         "startScreen"
     ])
-    k.onClick("startButton", () => {
+    startBTN.onClick("startButton", () => {
             let allstartScreenMats = k.get("startScreen")
             for (let i = 0; i < allstartScreenMats.length; i++) {
                 allstartScreenMats[i].destroy()
