@@ -107,13 +107,26 @@ function loadEndScreen() {
         k.color(75, 80, 95),
         "endScreen"
     ])
-    k.add([
-        k.rect(200, 60),
-        k.pos(540, 430),
+    let restartBTN = k.add([
+        k.rect(200, 60, {radius: 10}),
+        k.pos(540, 410),
         k.area(),
         k.color(75, 80, 95),
+        "button",
         "endScreen"
     ])
+    k.onClick("button", () => {
+            let allendScreenMats = k.get("endScreen")
+            for (let i = 0; i < allendScreenMats.length; i++) {
+                allendScreenMats[i].destroy()
+            }
+            let allPlats = k.get("platform")
+            for (let i = 0; i < allPlats.length; i++) {
+                allPlats[i].destroy()
+            }
+            currentLevel = 0
+            loadLevel()
+        }),
     k.add([
         k.text("Restart?", {
             size: 24,
