@@ -84,6 +84,25 @@ const endZone = k.add([
 ])
 //#endregion
 //#region level maker
+
+function loadStartScreen() {
+    
+}
+
+function loadLevel() {
+    for (let i = 0; i < levelData[currentLevel].length; i++) {
+    for (let j = 0; j < levelData[currentLevel][i].length; j++) {
+        let currentChar = levelData[currentLevel][i][j]
+        if (currentChar === "o") {
+            createPlatform(j * 40, i * 40, 40, 40)
+        } else if (currentChar === "P") {
+            player.pos = k.vec2(j * 40, i * 40)
+        } else if (currentChar === "E") {
+            endZone.pos = k.vec2(j * 40, i * 40)
+        }
+    }
+}}
+
 function loadEndScreen() {
     k.add([
         k.text("The End.", {
@@ -142,26 +161,8 @@ function loadEndScreen() {
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
-// createPlatform(60, 390, 200, 40);
-// createPlatform(100, 360, 200, 40);
-// createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
-// createPlatform(canvas.width / 2, canvas.height - 64 - 40, 40, 64);
-
-function loadLevel() {
-    for (let i = 0; i < levelData[currentLevel].length; i++) {
-    for (let j = 0; j < levelData[currentLevel][i].length; j++) {
-        let currentChar = levelData[currentLevel][i][j]
-        if (currentChar === "o") {
-            createPlatform(j * 40, i * 40, 40, 40)
-        } else if (currentChar === "P") {
-            player.pos = k.vec2(j * 40, i * 40)
-        } else if (currentChar === "E") {
-            endZone.pos = k.vec2(j * 40, i * 40)
-        }
-    }
-}}
-
 loadLevel()
+
 endZone.onCollide("player", () => {
     let allPlats = k.get("platform")
     for (let i = 0; i < allPlats.length; i++) {
