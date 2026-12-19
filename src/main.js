@@ -1,5 +1,7 @@
 import kaplay from "kaplay"
-import test from "node:test"
+import level1 from levels/level1.txt
+
+level1.split("\n")
 
 const horzSpeed = 150
 const jumpForce = 400
@@ -8,7 +10,6 @@ const canvas = {
     width: 1280,
     height: 720
 }
-
 
 const k = kaplay({
     width: canvas.width,
