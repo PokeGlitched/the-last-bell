@@ -1,8 +1,16 @@
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
+import level2 from '../levels/level2.txt?raw'
 
-const levelData = level1.split("\n")
+const allLevels = [level1, level2]
+let levelData = []
 
+for (let i = 0; i < allLevels.length; i++) {
+    let currentLevelData = allLevels[i].split("\n")
+    levelData.append(currentLevelData)
+}
+
+let currentLevel = 1
 const horzSpeed = 150
 const jumpForce = 500
 const gravity = 1200
@@ -73,7 +81,6 @@ const endZone = k.add([
 ])
 
 endZone.onCollide("player", () => {
-    console.log("levelbeaten")
 })
 
 // createPlatform(60, 390, 200, 40);
