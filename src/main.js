@@ -85,20 +85,6 @@ function loadEndScreen() {
     console.log("you win good job")
 }
 
-endZone.onCollide("player", () => {
-    let allPlats = k.get("platform")
-    for (let i = 0; i < allPlats.length; i++) {
-        allPlats[i].destroy()
-    }
-    if (currentLevel === allLevels.length - 1) {
-        loadEndScreen()
-    } else {
-        currentLevel += 1
-        loadLevel()
-    }
-    
-})
-
 // createPlatform(60, 390, 200, 40);
 // createPlatform(100, 360, 200, 40);
 // createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
@@ -119,6 +105,19 @@ function loadLevel() {
 }}
 
 loadLevel()
+endZone.onCollide("player", () => {
+    let allPlats = k.get("platform")
+    for (let i = 0; i < allPlats.length; i++) {
+        allPlats[i].destroy()
+    }
+    if (currentLevel === allLevels.length - 1) {
+        loadEndScreen()
+    } else {
+        currentLevel += 1
+        loadLevel()
+    }
+    
+})
 
 k.onUpdate(() => {
     if (player.pos.x < 0) {
