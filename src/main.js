@@ -4,8 +4,8 @@ import level1 from '../levels/level1.txt?raw'
 const levelData = level1.split("\n")
 
 const horzSpeed = 150
-const jumpForce = 400
-const gravity = 1100
+const jumpForce = 500
+const gravity = 1200
 const canvas = {
     width: 1280,
     height: 720
