@@ -86,7 +86,26 @@ const endZone = k.add([
 //#endregion
 //#region level maker
 function loadEndScreen() {
-    console.log("you win good job")
+    k.add([
+        k.text("The End.", {
+            size: 72,
+            letterSpacing: 8,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 250),
+        k.color(190, 190, 185),
+    ])
+    k.add([
+        k.text("Thanks for playing The Last Bell! I hope you enjoyed! :)", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 330),
+        k.color(75, 80, 95),
+    ])
 }
 
 // createPlatform(60, 390, 200, 40);
