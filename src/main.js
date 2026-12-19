@@ -79,9 +79,19 @@ function createKey(x, y, width, height){
         k.rect(width, height),
         k.pos(x, y),
         k.area(),
-        k.body({isStatic: true}),
         k.color(255, 215, 0),
         "key"
+    ])
+}
+
+function createDoor(x, y, width, height){
+    k.add([
+        k.rect(width, height),
+        k.pos(x, y),
+        k.area(),
+        k.body({isStatic: true}),
+        k.color(120, 75, 40),
+        "door"
     ])
 }
 
