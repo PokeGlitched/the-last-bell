@@ -2,6 +2,8 @@
 
 Comfortable Only
 
-Vert: 64
-Horizontal: 175
-Diagonal: up 64, across 100
+Vert: 2 Blocks Up
+Horizontal: 3 Blocks In Between Two Plats
+Diagonal: 3 -> 2 ^ barely possible, try for less
+
+Note: Will hit head if blocks is 3 up
