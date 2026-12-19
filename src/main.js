@@ -62,12 +62,12 @@ function createPlatform(x, y, width, height) {
     ])
 }
 
-const testHeight = 64
+const platformBox = 40
 
-createPlatform(60, 390, 200, 40);
-createPlatform(100, 360, 200, 40);
-createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
-createPlatform(canvas.width / 2, canvas.height - 64 - 40, 40, 64);
+// createPlatform(60, 390, 200, 40);
+// createPlatform(100, 360, 200, 40);
+// createPlatform(canvas.width / 2 + 100, canvas.height - testHeight - 40, 40, testHeight);
+// createPlatform(canvas.width / 2, canvas.height - 64 - 40, 40, 64);
 
 k.onUpdate(() => {
     if (player.pos.x < 0) {
