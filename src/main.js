@@ -95,7 +95,7 @@ function loadStartScreen() {
         }),
         k.pos(0, 250),
         k.color(190, 190, 185),
-        "endScreen"
+        "startScreen"
     ])
     k.add([
         k.text("Made by taeprs. Open Source on Github", {
@@ -106,18 +106,18 @@ function loadStartScreen() {
         }),
         k.pos(0, 330),
         k.color(75, 80, 95),
-        "endScreen"
+        "startScreen"
     ])
-    let restartBTN = k.add([
+    let startBTN = k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 410),
         k.area(),
         k.color(75, 80, 95),
         "button",
-        "endScreen"
+        "startScreen"
     ])
     k.onClick("button", () => {
-            let allendScreenMats = k.get("endScreen")
+            let allendScreenMats = k.get("startScreen")
             for (let i = 0; i < allendScreenMats.length; i++) {
                 allendScreenMats[i].destroy()
             }
@@ -129,7 +129,7 @@ function loadStartScreen() {
             loadLevel()
         }),
     k.add([
-        k.text("Restart?", {
+        k.text("Begin?", {
             size: 24,
             letterSpacing: 4,
             align: "center",
@@ -137,7 +137,7 @@ function loadStartScreen() {
         }),
         k.color(190, 190, 185),
         k.pos(540, 430),
-        "endScreen"
+        "startScreen"
     ])
     endZone.pos = k.vec2(-endZone.width - 10, 0)
     player.pos = k.vec2(0, canvas.height + 10)
@@ -215,7 +215,7 @@ function loadEndScreen() {
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
-loadLevel()
+loadStartScreen()
 
 endZone.onCollide("player", () => {
     let allPlats = k.get("platform")
