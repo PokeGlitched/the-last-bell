@@ -75,8 +75,8 @@ function createPlatform(x, y, width, height) {
 }
 
 const key = k.add([
-        k.rect(width, height),
-        k.pos(x, y),
+        k.rect(40, 40),
+        k.pos(200, 400),
         k.area(),
         k.color(255, 215, 0),
         "key"
@@ -157,6 +157,7 @@ function loadStartScreen() {
         "startScreen"
     ])
     endZone.pos = k.vec2(-endZone.width - 10, 0)
+    key.pos = k.vec2(-key.width - 10, 0)
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
@@ -233,6 +234,7 @@ function loadEndScreen() {
         "endScreen"
     ])
     endZone.pos = k.vec2(-endZone.width - 10, 0)
+    key.pos = k.vec2(-key.width - 10, 0)
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
