@@ -159,17 +159,10 @@ k.onClick("startButton", () => {
 })
 
 k.onClick("endButton", () => {
-            let allendScreenMats = k.get("endScreen")
-            for (let i = 0; i < allendScreenMats.length; i++) {
-                allendScreenMats[i].destroy()
-            }
-            let allPlats = k.get("platform")
-            for (let i = 0; i < allPlats.length; i++) {
-                allPlats[i].destroy()
-            }
-            currentLevel = 0
-            loadStartScreen()
-        })
+    deleteEverything()
+    currentLevel = 0
+    loadStartScreen()
+})
 
 k.onKeyPress("r", () => {
 
