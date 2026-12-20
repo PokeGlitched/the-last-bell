@@ -35,7 +35,7 @@ const allDialogs = [
     ["love them.", 120, 240],
     ["Oh. A train ... it just left. Did I miss the last bell?", 160, 490],
     ["'Hello *****! Looking for someone?'", 360, 40],
-    ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 80, 160],
+    ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 320, 600],
 //  ["'Oh? What for? Quick, the last train bell is ringing soon! My train is over there!'", 80, 160],
 //  ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
     ]
@@ -131,7 +131,7 @@ k.onClick("startButton", () => {
             for (let i = 0; i < allPlats.length; i++) {
                 allPlats[i].destroy()
             }
-            currentLevel = 6 //CHANGE LEVEL HERE FOR PLAYTESTING
+            currentLevel = 7 //CHANGE LEVEL HERE FOR PLAYTESTING
             loadLevel()
         })
 
