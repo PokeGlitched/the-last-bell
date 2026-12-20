@@ -10,7 +10,7 @@ import level7 from '../levels/level7.txt?raw'
 import level8 from '../levels/level8.txt?raw'
 import level9 from '../levels/level9.txt?raw'
 import level10 from '../levels/level10.txt?raw'
-const allLevels = [level1, level2, level3, level4, level5, level6]
+const allLevels = [level1, level2, level3, level4, level5, level6, level7]
 let levelData = []
 
 for (let i = 0; i < allLevels.length; i++) {
@@ -34,7 +34,7 @@ const allDialogs = [
     ["I have to tell them that I ... I", 680, 520],
     ["love them.", 120, 240],
     ["Oh. A train ... it just left. Did I miss the last bell?", 160, 490],
-//  ["'Hello *****! Looking for someone?'", 80, 160],
+    ["'Hello *****! Looking for someone?'", 80, 160],
 //  ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 80, 160],
 //  ["'Oh? What for? Quick, the last train bell is ringing soon! My train is over there!'", 80, 160],
 //  ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
@@ -131,7 +131,7 @@ k.onClick("startButton", () => {
             for (let i = 0; i < allPlats.length; i++) {
                 allPlats[i].destroy()
             }
-            currentLevel = 5 //CHANGE LEVEL HERE FOR PLAYTESTING
+            currentLevel = 6 //CHANGE LEVEL HERE FOR PLAYTESTING
             loadLevel()
         })
 
