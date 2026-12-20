@@ -27,13 +27,6 @@ const canvas = {
     height: 720
 }
 
-const fadeOut = k.add([
-        k.rect(canvas.width, canvas.height),
-        k.pos(0, 0),
-        k.color(255, 255, 255),
-        k.opacity(0),
-])
-
 const allDialogs = [
     ["Today's the day.", 40, 520],
     ["Their last day in town.", 80, 480],
@@ -55,6 +48,13 @@ const k = kaplay({
     background: [15, 16, 20],
     debug: true,
 });
+
+const fadeOut = k.add([
+        k.rect(canvas.width, canvas.height),
+        k.pos(0, 0),
+        k.color(255, 255, 255),
+        k.opacity(0),
+])
 
 k.setGravity(gravity)
 
