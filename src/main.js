@@ -101,7 +101,31 @@ const endZone = k.add([
 ])
 //#endregion
 //#region level maker
+k.onClick("startButton", () => {
+            let allstartScreenMats = k.get("startScreen")
+            for (let i = 0; i < allstartScreenMats.length; i++) {
+                allstartScreenMats[i].destroy()
+            }
+            let allPlats = k.get("platform")
+            for (let i = 0; i < allPlats.length; i++) {
+                allPlats[i].destroy()
+            }
+            currentLevel = 1
+            loadLevel()
+        })
 
+k.onClick("endButton", () => {
+            let allendScreenMats = k.get("endScreen")
+            for (let i = 0; i < allendScreenMats.length; i++) {
+                allendScreenMats[i].destroy()
+            }
+            let allPlats = k.get("platform")
+            for (let i = 0; i < allPlats.length; i++) {
+                allPlats[i].destroy()
+            }
+            currentLevel = 0
+            loadStartScreen()
+        })
 function loadStartScreen() {
     k.add([
         k.text("The Last Bell", {
@@ -133,18 +157,7 @@ function loadStartScreen() {
         "startButton",
         "startScreen"
     ])
-    k.onClick("startButton", () => {
-            let allstartScreenMats = k.get("startScreen")
-            for (let i = 0; i < allstartScreenMats.length; i++) {
-                allstartScreenMats[i].destroy()
-            }
-            let allPlats = k.get("platform")
-            for (let i = 0; i < allPlats.length; i++) {
-                allPlats[i].destroy()
-            }
-            currentLevel = 1
-            loadLevel()
-        }),
+    
     k.add([
         k.text("Begin?", {
             size: 24,
@@ -210,18 +223,6 @@ function loadEndScreen() {
         "endButton",
         "endScreen"
     ])
-    k.onClick("endButton", () => {
-            let allendScreenMats = k.get("endScreen")
-            for (let i = 0; i < allendScreenMats.length; i++) {
-                allendScreenMats[i].destroy()
-            }
-            let allPlats = k.get("platform")
-            for (let i = 0; i < allPlats.length; i++) {
-                allPlats[i].destroy()
-            }
-            currentLevel = 0
-            loadStartScreen()
-        }),
     k.add([
         k.text("Menu?", {
             size: 24,
