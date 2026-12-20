@@ -2,6 +2,7 @@
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
+import { resolve } from "node:dns"
 const allLevels = [level1, level2]
 let levelData = []
 
@@ -172,6 +173,40 @@ function loadStartScreen() {
     endZone.pos = k.vec2(-endZone.width - 10, 0)
     key.pos = k.vec2(-key.width - 10, 0)
     player.pos = k.vec2(0, canvas.height + 10)
+}
+
+async function addStoryText(input) {
+    let dialog = k.add([
+        k.text(`${input}`, {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.color(220, 218, 208),
+        k.opacity(0),
+        
+    ])
+    
+    await k.tween(
+        dialog.opacity,
+        1,
+        0.8,
+        (value) => dialog.opacity = value,
+        k.easings.easeOutQuad
+    )
+
+    await new Promise(resolve => k.wait(2, resolve))
+
+    await k.tween(
+        dialog.opacity,
+        0,
+        0.8,
+        (value) => dialog.opacity = value,
+        k.easings.easeOutQuad
+    )
+
+    dialog.destroy()
 }
 
 function loadLevel() {
