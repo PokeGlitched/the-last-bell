@@ -83,7 +83,7 @@ k.onKeyPress(["space", "w", "up"], () => {
     }
 })
 //#endregion
-//#region plat and endzone
+//#region level creation funcs
 function createPlatform(x, y, width, height) {
     k.add([
         k.rect(width, height),
@@ -308,9 +308,14 @@ key.onCollide("player", () => {
 
 endZone.onCollide("player", () => {
     let allPlats = k.get("platform")
+    let allDoors = k.get("door")
     for (let i = 0; i < allPlats.length; i++) {
         allPlats[i].destroy()
     }
+    for (let i = 0; i < allDoors.length; i++) {
+        allDoors[i].destroy()
+    }
+   
     if (currentLevel === allLevels.length - 1) {
         loadEndScreen()
     } else {
