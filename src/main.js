@@ -110,7 +110,7 @@ k.onClick("startButton", () => {
             for (let i = 0; i < allPlats.length; i++) {
                 allPlats[i].destroy()
             }
-            currentLevel = 1
+            currentLevel = 0
             loadLevel()
         })
 
