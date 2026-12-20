@@ -153,17 +153,10 @@ function deleteEverything() {
 }
 
 k.onClick("startButton", () => {
-            let allstartScreenMats = k.get("startScreen")
-            for (let i = 0; i < allstartScreenMats.length; i++) {
-                allstartScreenMats[i].destroy()
-            }
-            let allPlats = k.get("platform")
-            for (let i = 0; i < allPlats.length; i++) {
-                allPlats[i].destroy()
-            }
-            currentLevel = 7 //CHANGE LEVEL HERE FOR PLAYTESTING
-            loadLevel()
-        })
+    deleteEverything()
+    currentLevel = 7 //CHANGE LEVEL HERE FOR PLAYTESTING
+    loadLevel()
+})
 
 k.onClick("endButton", () => {
             let allendScreenMats = k.get("endScreen")
@@ -178,7 +171,9 @@ k.onClick("endButton", () => {
             loadStartScreen()
         })
 
-k.onKeyPress("r", loadLevel)
+k.onKeyPress("r", () => {
+
+})
 
 function loadStartScreen() {
     k.add([
