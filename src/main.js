@@ -74,15 +74,13 @@ function createPlatform(x, y, width, height) {
     ])
 }
 
-function createKey(x, y, width, height){
-    k.add([
+const key = k.add([
         k.rect(width, height),
         k.pos(x, y),
         k.area(),
         k.color(255, 215, 0),
         "key"
     ])
-}
 
 function createDoor(x, y, width, height){
     k.add([
@@ -169,7 +167,7 @@ function loadLevel() {
         if (currentChar === "o") {
             createPlatform(j * 40, i * 40, 40, 40)
         } if (currentChar === "K") {
-            createKey(j * 40, i * 40, 40, 40)
+            key.pos = k.vec2(j * 40, i * 40)
         } if (currentChar === "D") {
             createDoor(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
@@ -239,6 +237,14 @@ function loadEndScreen() {
 }
 
 loadStartScreen()
+
+key.onCollide("player", () => {
+    let allDoors = k.get("door")
+    for (let i = 0; i < allDoors.length; i++) {
+        allDoors[i].destroy()
+        key.pos = k.vec2(canvas.width + 100, canvas.height + 100)
+    }
+})
 
 endZone.onCollide("player", () => {
     let allPlats = k.get("platform")
