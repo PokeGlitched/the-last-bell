@@ -27,6 +27,15 @@ const canvas = {
     height: 720
 }
 
+const fadeOut = k.add([
+    k.add([
+        k.rect(canvas.width, canvas.height),
+        k.pos(0, 0),
+        k.color(255, 255, 255),
+        k.opacity(0),
+    ])
+])
+
 const allDialogs = [
     ["Today's the day.", 40, 520],
     ["Their last day in town.", 80, 480],
@@ -147,6 +156,9 @@ k.onClick("endButton", () => {
             currentLevel = 0
             loadStartScreen()
         })
+
+k.onKeyPress("r", loadLevel)
+
 function loadStartScreen() {
     k.add([
         k.text("The Last Bell", {
@@ -228,25 +240,41 @@ async function addStoryText(input, x, y) {
     dialog.destroy()
 }
 
-function loadLevel() {
+async function loadLevel() {
+    await k.tween(
+        fadeOut.opacity,
+        1,
+        0.2,
+        (value) => dialog.opacity = value,
+        k.easings.easeOutQuad
+    )
+    
     for (let i = 0; i < levelData[currentLevel].length; i++) {
-    for (let j = 0; j < levelData[currentLevel][i].length; j++) {
-        let currentChar = levelData[currentLevel][i][j]
-        if (currentChar === "o") {
-            createPlatform(j * 40, i * 40, 40, 40)
-        } if (currentChar === "K") {
-            key.pos = k.vec2(j * 40, i * 40)
-        } if (currentChar === "D") {
-            createDoor(j * 40, i * 40, 40, 40)
-        } else if (currentChar === "P") {
-            player.pos = k.vec2(j * 40, i * 40)
-            player.vel = k.vec2(0, 0)
-        } else if (currentChar === "E") {
-            endZone.pos = k.vec2(j * 40, i * 40)
-        }
-    }
-    }
-    addStoryText(allDialogs[currentLevel][0], allDialogs[currentLevel][1], allDialogs[currentLevel][2])
+            for (let j = 0; j < levelData[currentLevel][i].length; j++) {
+                let currentChar = levelData[currentLevel][i][j]
+                if (currentChar === "o") {
+                    createPlatform(j * 40, i * 40, 40, 40)
+                } if (currentChar === "K") {
+                    key.pos = k.vec2(j * 40, i * 40)
+                } if (currentChar === "D") {
+                    createDoor(j * 40, i * 40, 40, 40)
+                } else if (currentChar === "P") {
+                    player.pos = k.vec2(j * 40, i * 40)
+                    player.vel = k.vec2(0, 0)
+                } else if (currentChar === "E") {
+                    endZone.pos = k.vec2(j * 40, i * 40)
+                }
+            }
+            }
+    await k.tween(
+        fadeOut.opacity,
+        0,
+        0.2,
+        (value) => dialog.opacity = value,
+        k.easings.easeOutQuad
+    )
+
+    await addStoryText(allDialogs[currentLevel][0], allDialogs[currentLevel][1], allDialogs[currentLevel][2])
 }
 
 function loadEndScreen() {
