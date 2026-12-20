@@ -28,12 +28,10 @@ const canvas = {
 }
 
 const fadeOut = k.add([
-    k.add([
         k.rect(canvas.width, canvas.height),
         k.pos(0, 0),
         k.color(255, 255, 255),
         k.opacity(0),
-    ])
 ])
 
 const allDialogs = [
@@ -245,7 +243,7 @@ async function loadLevel() {
         fadeOut.opacity,
         1,
         0.2,
-        (value) => dialog.opacity = value,
+        (value) => fadeOut.opacity = value,
         k.easings.easeOutQuad
     )
     
@@ -270,7 +268,7 @@ async function loadLevel() {
         fadeOut.opacity,
         0,
         0.2,
-        (value) => dialog.opacity = value,
+        (value) => fadeOut.opacity = value,
         k.easings.easeOutQuad
     )
 
