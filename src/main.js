@@ -24,7 +24,14 @@ const allDialogs = [
     ["Today's the day.", 40, 520],
     ["Their last day in town.", 80, 480],
     ["I have to tell them.", 80, 160],
-]
+    ["I have to tell them that I ... I", 80, 160],
+    ["love them.", 80, 160],
+    ["Oh. A train ... it just left. Did I miss the last bell?", 80, 160],
+    ["'Hello *****! Looking for someone?'", 80, 160],
+    ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 80, 160],
+    ["'Oh? What for? Quick, the last train bell is ringing soon! My train is over there!'", 80, 160],
+    ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
+    ]
 //#endregion
 //#region kaplay stuff
 const k = kaplay({
