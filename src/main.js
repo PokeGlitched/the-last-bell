@@ -165,7 +165,8 @@ k.onClick("endButton", () => {
 })
 
 k.onKeyPress("r", () => {
-
+    deleteEverything()
+    loadLevel()
 })
 
 function loadStartScreen() {
