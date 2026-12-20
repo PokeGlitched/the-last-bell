@@ -36,7 +36,7 @@ const allDialogs = [
     ["Oh. A train ... it just left. Did I miss the last bell?", 160, 490],
     ["'Hello *****! Looking for someone?'", 360, 40],
     ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 320, 600],
-    ["'Oh? What for? Quick, the last train bell is ringing soon! My train is over there!'", 80, 160],
+    ["'Oh? What for? Hurry, the last bell is ringing and my train's here!'", 40, 410],
 //  ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
     ]
 //#endregion
