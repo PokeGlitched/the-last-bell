@@ -10,7 +10,7 @@ import level7 from '../levels/level7.txt?raw'
 import level8 from '../levels/level8.txt?raw'
 import level9 from '../levels/level9.txt?raw'
 import level10 from '../levels/level10.txt?raw'
-const allLevels = [level1, level2, level3, level4, level5, level6, level7, level8, level9]
+const allLevels = [level1, level2, level3, level4, level5, level6, level7, level8, level9, level10]
 let levelData = []
 
 for (let i = 0; i < allLevels.length; i++) {
@@ -37,7 +37,7 @@ const allDialogs = [
     ["'Hello *****! Looking for someone?'", 360, 40],
     ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 320, 600],
     ["'Oh? What for? Hurry, the last bell is ringing and my train's here!'", 40, 410],
-//  ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
+    ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
     ]
 //#endregion
 //#region kaplay stuff
@@ -57,14 +57,6 @@ const fadeOut = k.add([
 ])
 
 k.setGravity(gravity)
-
-// k.add([
-//    k.rect(canvas.width, 40),
-//    k.pos(0, canvas.height - 40),
-//    k.area(),
-//  k.body({isStatic: true}),
-//  k.color(45, 47, 55)
-// ])
 
 const player = k.add([
     k.rect(28, 28),
@@ -156,7 +148,7 @@ function deleteEverything() {
 
 k.onClick("startButton", () => {
     deleteEverything()
-    currentLevel = 8 //CHANGE LEVEL HERE FOR PLAYTESTING
+    currentLevel = 9 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
 })
 
