@@ -52,7 +52,7 @@ const k = kaplay({
 const fadeOut = k.add([
         k.rect(canvas.width, canvas.height),
         k.pos(0, 0),
-        k.color(255, 255, 255),
+        k.color(0, 0, 0),
         k.opacity(0),
 ])
 
@@ -155,7 +155,7 @@ function deleteEverything() {
 
 k.onClick("startButton", () => {
     deleteEverything()
-    currentLevel = 7 //CHANGE LEVEL HERE FOR PLAYTESTING
+    currentLevel = 0 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
 })
 
