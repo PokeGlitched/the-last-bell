@@ -3,7 +3,14 @@ import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
 import level3 from '../levels/level3.txt?raw'
-const allLevels = [level1, level2, level3]
+import level4 from '../levels/level4.txt?raw'
+import level5 from '../levels/level5.txt?raw'
+import level6 from '../levels/level6.txt?raw'
+import level7 from '../levels/level7.txt?raw'
+import level8 from '../levels/level8.txt?raw'
+import level9 from '../levels/level9.txt?raw'
+import level10 from '../levels/level10.txt?raw'
+const allLevels = [level1, level2, level3, level4]
 let levelData = []
 
 for (let i = 0; i < allLevels.length; i++) {
