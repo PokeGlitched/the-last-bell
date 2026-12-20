@@ -129,6 +129,29 @@ const endZone = k.add([
 ])
 //#endregion
 //#region level maker
+
+function deleteEverything() {
+    let allstartScreenMats = k.get("startScreen")
+            for (let i = 0; i < allstartScreenMats.length; i++) {
+                allstartScreenMats[i].destroy()
+    }
+    let allPlats = k.get("platform")
+            for (let i = 0; i < allPlats.length; i++) {
+                allPlats[i].destroy()
+    }
+    let allendScreenMats = k.get("endScreen")
+            for (let i = 0; i < allendScreenMats.length; i++) {
+                allendScreenMats[i].destroy()
+    }
+    let allDoors = k.get("door")
+    for (let i = 0; i < allDoors.length; i++) {
+        allDoors[i].destroy()
+    }
+    endZone.pos = k.vec2(-endZone.width - 10, 800)
+    key.pos = k.vec2(-key.width - 10, 800)
+    player.pos = k.vec2(-endZone.width - 10, 800)
+}
+
 k.onClick("startButton", () => {
             let allstartScreenMats = k.get("startScreen")
             for (let i = 0; i < allstartScreenMats.length; i++) {
