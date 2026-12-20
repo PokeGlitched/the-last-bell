@@ -186,6 +186,7 @@ function loadLevel() {
             createDoor(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
             player.pos = k.vec2(j * 40, i * 40)
+            player.vel = k.vec2(0, 0)
         } else if (currentChar === "E") {
             endZone.pos = k.vec2(j * 40, i * 40)
         }
