@@ -34,7 +34,7 @@ const allDialogs = [
     ["I have to tell them that I ... I", 680, 520],
     ["love them.", 120, 240],
     ["Oh. A train ... it just left. Did I miss the last bell?", 160, 490],
-    ["'Hello *****! Looking for someone?'", 80, 160],
+    ["'Hello *****! Looking for someone?'", 360, 40],
 //  ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 80, 160],
 //  ["'Oh? What for? Quick, the last train bell is ringing soon! My train is over there!'", 80, 160],
 //  ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
