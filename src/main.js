@@ -150,6 +150,7 @@ function deleteEverything() {
     endZone.pos = k.vec2(-endZone.width - 10, 800)
     key.pos = k.vec2(-key.width - 10, 800)
     player.pos = k.vec2(-endZone.width - 10, 800)
+    player.vel = k.vec2(0, 0)
 }
 
 k.onClick("startButton", () => {
