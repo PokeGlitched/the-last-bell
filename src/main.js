@@ -2,8 +2,8 @@
 import kaplay from "kaplay"
 import level1 from '../levels/level1.txt?raw'
 import level2 from '../levels/level2.txt?raw'
-import { resolve } from "node:dns"
-const allLevels = [level1, level2]
+import level3 from '../levels/level3.txt?raw'
+const allLevels = [level1, level2, level3]
 let levelData = []
 
 for (let i = 0; i < allLevels.length; i++) {
@@ -19,6 +19,12 @@ const canvas = {
     width: 1280,
     height: 720
 }
+
+const allDialogs = [
+    ["Today's the day.", 40, 520],
+    ["Their last day in town.", 80, 480],
+    ["I have to tell them.", 80, 160],
+]
 //#endregion
 //#region kaplay stuff
 const k = kaplay({
@@ -111,7 +117,7 @@ k.onClick("startButton", () => {
             for (let i = 0; i < allPlats.length; i++) {
                 allPlats[i].destroy()
             }
-            currentLevel = 0
+            currentLevel = 2 //CHANGE LEVEL HERE FOR PLAYTESTING
             loadLevel()
         })
 
@@ -175,17 +181,16 @@ function loadStartScreen() {
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
-async function addStoryText(input) {
+async function addStoryText(input, x, y) {
     let dialog = k.add([
         k.text(`${input}`, {
             size: 24,
             letterSpacing: 4,
             align: "center",
-            width: canvas.width,
         }),
         k.color(220, 218, 208),
         k.opacity(0),
-        
+        k.pos(x, y),
     ])
     
     await k.tween(
@@ -226,7 +231,9 @@ function loadLevel() {
             endZone.pos = k.vec2(j * 40, i * 40)
         }
     }
-}}
+    }
+    addStoryText(allDialogs[currentLevel][0], allDialogs[currentLevel][1], allDialogs[currentLevel][2])
+}
 
 function loadEndScreen() {
     k.add([
