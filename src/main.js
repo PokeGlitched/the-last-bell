@@ -170,6 +170,8 @@ function loadLevel() {
             createPlatform(j * 40, i * 40, 40, 40)
         } if (currentChar === "K") {
             createKey(j * 40, i * 40, 40, 40)
+        } if (currentChar === "D") {
+            createDoor(j * 40, i * 40, 40, 40)
         } else if (currentChar === "P") {
             player.pos = k.vec2(j * 40, i * 40)
         } else if (currentChar === "E") {
