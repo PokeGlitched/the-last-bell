@@ -26,7 +26,7 @@ const canvas = {
     width: 1280,
     height: 720
 }
-
+let isTransition = false
 const allDialogs = [
     ["Today's the day.", 40, 520],
     ["Their last day in town.", 80, 480],
@@ -147,8 +147,10 @@ function deleteEverything() {
     for (let i = 0; i < allDoors.length; i++) {
         allDoors[i].destroy()
     }
+    
     endZone.pos = k.vec2(-endZone.width - 10, 800)
     key.pos = k.vec2(-key.width - 10, 800)
+    isTransition = true
     player.pos = k.vec2(-endZone.width - 10, 800)
     player.vel = k.vec2(0, 0)
 }
@@ -252,6 +254,7 @@ async function addStoryText(input, x, y) {
 }
 
 async function loadLevel() {
+    if (isTransition) return; else isTransition = true
     await k.tween(
         fadeOut.opacity,
         1,
@@ -286,6 +289,7 @@ async function loadLevel() {
     )
 
     await addStoryText(allDialogs[currentLevel][0], allDialogs[currentLevel][1], allDialogs[currentLevel][2])
+    isTransition = false
 }
 
 function loadEndScreen() {
