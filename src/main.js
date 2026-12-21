@@ -67,7 +67,7 @@ const player = k.add([
     "player"
 ])
 
-loadSprite("player", "idle.png")
+loadSprite("player", "sprites/characterSprites.png")
 //#endregion
 //#region movement
 player.onUpdate(() => {
