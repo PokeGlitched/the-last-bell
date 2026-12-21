@@ -18,6 +18,8 @@ for (let i = 0; i < allLevels.length; i++) {
     levelData.push(currentLevelData)
 }
 
+let currentAnimation = "idle"
+
 let currentLevel = 0
 const horzSpeed = 150
 const jumpForce = 500
@@ -82,13 +84,22 @@ player.onUpdate(() => {
     if (k.isKeyDown(["left", "a"])) {
         player.move(-horzSpeed, 0)
         player.flipX = true
-        player.play("run", {speed: 30, loop: true})
+        if (currentAnimation !== "run"){
+            player.play("run", {speed: 3, loop: true})
+            currentAnimation = "run"
+        }
     } else if (k.isKeyDown(["right", "d"])) {
         player.move(horzSpeed, 0)
         player.flipX = false
-        player.play("run", {speed: 30, loop: true})
+        if (currentAnimation !== "run"){
+            player.play("run", {speed: 3, loop: true})
+            currentAnimation = "run"
+        }
     } else {
-        player.play("idle")
+        if (currentAnimation !== "idle"){
+            player.play("idle", {speed: 3, loop: true})
+            currentAnimation = "idle"
+        }
     }
     })
 
@@ -391,9 +402,11 @@ k.onUpdate(() => {
         return
     } else if (player.vel.y < 0) {
         player.play("jump")
+        currentAnimation = "jump"
     } else if (player.vel.y > 0) {
         player.flipX = true
         player.play("fall")
+        currentAnimation = "fall"
     }
 })
 //#endregion
