@@ -66,6 +66,8 @@ const player = k.add([
     k.color(190, 190, 185),
     "player"
 ])
+
+loadSprite("player", "idle.png")
 //#endregion
 //#region movement
 player.onUpdate(() => {
