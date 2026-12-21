@@ -260,7 +260,7 @@ function loadStartScreen() {
         k.color(75, 80, 95),
         "startScreen"
     ])
-    let startBTN = k.add([
+    k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 410),
         k.area(),
@@ -268,7 +268,7 @@ function loadStartScreen() {
         "startButton",
         "startScreen"
     ])
-    let controlBTN = k.add([
+    k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 510),
         k.area(),
@@ -328,7 +328,7 @@ function loadControlScreen() {
         k.color(190, 190, 185),
         "controlScreen"
     ])
-    let controlBTN = k.add([
+    k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 410),
         k.area(),
@@ -432,7 +432,7 @@ function loadEndScreen() {
         k.color(75, 80, 95),
         "endScreen"
     ])
-    let restartBTN = k.add([
+    k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 410),
         k.area(),
