@@ -58,15 +58,6 @@ const fadeOut = k.add([
 
 k.setGravity(gravity)
 
-const player = k.add([
-    k.rect(28, 28),
-    k.pos(100, 400),
-    k.area(),
-    k.body({jumpForce: jumpForce}),
-    k.color(190, 190, 185),
-    "player"
-])
-
 loadSprite("player", "sprites/characterSprites.png", {
     sliceX: 8,
     sliceY: 1,
@@ -77,6 +68,14 @@ loadSprite("player", "sprites/characterSprites.png", {
         fall: 5,
     },
 });
+
+const player = k.add([
+    k.sprite("player", {anim: idle}),
+    k.pos(100, 400),
+    k.area(),
+    k.body({jumpForce: jumpForce}),
+    "player"
+])
 //#endregion
 //#region movement
 player.onUpdate(() => {
