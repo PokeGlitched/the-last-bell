@@ -127,11 +127,11 @@ k.onKeyPress(["space", "w", "up"], () => {
 function createPlatform(x, y) {
     let currentPlat = k.add([
         k.sprite("concrete"),
-        k.pos(x, y),
+        k.pos(x + 20, y + 20),
         k.area(),
         k.body({isStatic: true}),
         k.rotate(),
-        k.anchor("topleft"),
+        k.anchor("center"),
         "platform"
     ])
 
