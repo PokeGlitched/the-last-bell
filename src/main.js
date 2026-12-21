@@ -131,14 +131,15 @@ function createPlatform(x, y) {
         k.area(),
         k.body({isStatic: true}),
         k.rotate(),
+        k.anchor("topleft"),
         "platform"
     ])
 
     let spriteOdds = Math.round(Math.random() * 100)
 
-    if (odds > 90) {
+    if (spriteOdds > 90) {
         currentPlat.play("cracked")
-    } else if (odds > 70) {
+    } else if (spriteOdds > 70) {
         currentPlat.play("new")
     } else {
         currentPlat.play("worn")
