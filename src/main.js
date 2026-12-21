@@ -61,7 +61,7 @@ const fadeOut = k.add([
 ])
 
 k.setGravity(gravity)
-
+//#region loadSprites
 loadSprite("player", "sprites/characterSprites.png", {
     sliceX: 6,
     sliceY: 1,
@@ -88,7 +88,7 @@ loadSprite("concrete", "sprites/concrete.png", {
         "cracked": 2
     }
 })
-
+//#endregion
 const player = k.add([
     k.sprite("player", {anim: "idle"}),
     k.pos(100, 400),
