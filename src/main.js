@@ -31,13 +31,13 @@ const allDialogs = [
     ["Today's the day.", 40, 520],
     ["Their last day in town.", 80, 480],
     ["I have to tell them.", 80, 160],
-    ["I have to tell them that I ... I", 680, 520],
+    ["I have to tell them that I ... I", 640, 520],
     ["love them.", 120, 240],
     ["Oh. A train ... it just left. Did I miss the last bell?", 160, 490],
     ["'Hello *****! Looking for someone?'", 360, 40],
     ["'Yes, I ... I am! I'm looking for, well ... um, you.'", 320, 600],
     ["'Oh? What for? Hurry, the last bell is ringing and my train's here!'", 40, 410],
-    ["'Right! Um, I just wanted to say that I ... well, I ...'", 80, 160],
+    ["'Right! Um, I just wanted to say that I ... well, I ...'", 40, 650],
     ]
 //#endregion
 //#region kaplay stuff
@@ -148,7 +148,7 @@ function deleteEverything() {
 
 k.onClick("startButton", () => {
     deleteEverything()
-    currentLevel = 0 //CHANGE LEVEL HERE FOR PLAYTESTING
+    currentLevel = 9 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
 })
 
