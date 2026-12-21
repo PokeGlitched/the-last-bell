@@ -11,6 +11,7 @@ import level7 from '../levels/level7.txt?raw'
 import level8 from '../levels/level8.txt?raw'
 import level9 from '../levels/level9.txt?raw'
 import level10 from '../levels/level10.txt?raw'
+import { platform } from "node:os"
 const allLevels = [level1, level2, level3, level4, level5, level6, level7, level8, level9, level10]
 //#endregion
 let levelData = []
@@ -181,27 +182,10 @@ const endZone = k.add([
 //#region level maker
 
 function deleteEverything() {
-    let allstartScreenMats = k.get("startScreen")
-            for (let i = 0; i < allstartScreenMats.length; i++) {
-                allstartScreenMats[i].destroy()
+    let allMats = k.get(["startScreen", "platform", "loadEndScreen", "loadControlScreen", "door"])
+            for (let i = 0; i < allMats.length; i++) {
+                allMats[i].destroy()
     }
-    let allPlats = k.get("platform")
-            for (let i = 0; i < allPlats.length; i++) {
-                allPlats[i].destroy()
-    }
-    let allendScreenMats = k.get("endScreen")
-            for (let i = 0; i < allendScreenMats.length; i++) {
-                allendScreenMats[i].destroy()
-    }
-    let allcontrolScreenMats = k.get("controlScreen")
-            for (let i = 0; i < allcontrolScreenMats.length; i++) {
-                allcontrolScreenMats[i].destroy()
-    }
-    let allDoors = k.get("door")
-    for (let i = 0; i < allDoors.length; i++) {
-        allDoors[i].destroy()
-    }
-    
     endZone.pos = k.vec2(100, 800)
     key.pos = k.vec2(100, 800)
     player.pos = k.vec2(-endZone.width - 10, 800)
