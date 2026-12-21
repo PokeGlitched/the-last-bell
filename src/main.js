@@ -346,6 +346,7 @@ async function fade() {
 }
 
 async function endZoneStuff() {
+    deleteEverything()
     if (currentLevel === allLevels.length - 1) {
         await fade()
         loadEndScreen()
@@ -355,7 +356,7 @@ async function endZoneStuff() {
     }
 }
 
-endZone.onCollide("player", endZoneStuff())
+endZone.onCollide("player", endZoneStuff)
 
 //#endregion
 //#region update
