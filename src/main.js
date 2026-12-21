@@ -145,7 +145,7 @@ function createPlatform(x, y) {
         currentPlat.play("worn")
     }
 
-    let rotateOdds = (Math.round(Math.random() * 4)) * 90
+    let rotateOdds = (Math.round(Math.random() * 3)) * 90
     currentPlat.angle = rotateOdds
 }
 
