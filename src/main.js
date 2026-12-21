@@ -217,6 +217,11 @@ k.onClick("controlsButton", () => {
     loadControlScreen()
 })
 
+k.onClick("menuButton", () => {
+    deleteEverything()
+    loadStartScreen()
+})
+
 k.onClick("endButton", () => {
     deleteEverything()
     currentLevel = 0
@@ -321,12 +326,12 @@ function loadControlScreen() {
         k.color(190, 190, 185),
         "controlScreen"
     ])
-    let startBTN = k.add([
+    let controlBTN = k.add([
         k.rect(200, 60, {radius: 10}),
         k.pos(540, 410),
         k.area(),
         k.color(75, 80, 95),
-        "startButton",
+        "menuButton",
         "controlScreen"
     ])
     k.add([
