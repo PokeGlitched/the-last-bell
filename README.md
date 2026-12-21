@@ -6,13 +6,13 @@ By Pokeglitched
 
 
 ## About (GAME)
-May of senior year. You're staying in the east, they're going out west. Don't lost them before they go too faraway.
+May of senior year. You're staying in the east; they're going out west. Don't lose them before they go.
 
-This is a game about last chances, about things that were almost never said. Don't let chances slip before they're gone forever.
+This is a game about last chances, about things that were never said. Don't let chances slip away forever.
 Dedicated to BRMS class of '26 (it was peak)
 
 ## About (REAL-LIFE SIDE)
-Hello! This is my first story-led platformer. I tried to incorporate a good story, but I didn't reall have time to write one out fully before the end of the week. As such, in 10 short levels, I tried to convey a nice, concise story (my ELA teachers from the past are frowning right now).
+Hello! This is my first story-led platformer. I tried to incorporate a good story, but I didn't really have time to write one out fully before the end of the week. As such, in 10 short levels, I tried to convey a nice, concise story (my ELA teachers from the past are frowning right now).
 
 I made this game for week 8 of Terra, where the theme was Far-Away.
 
@@ -23,9 +23,11 @@ I made this game for week 8 of Terra, where the theme was Far-Away.
 ## AI Declaration
 In this project, I used AI to ...
 - teach me KAPLAY (first time).
-- make tutorial to teach me KAPLAY.
+- make a tutorial to teach me KAPLAY.
 - debug code / check broken functions.
 
 DISCLAIMER(S)
 - During my first hour of coding, I wasn't really paying attention to what I was coding and realized that about 20 mins(?) of my coding was really just copying AI - feel free to deflate.
 - After that incident, I never copied fully AI-generated code again.
+
+## Screenies
