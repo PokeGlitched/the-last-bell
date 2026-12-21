@@ -35,6 +35,11 @@ Jump: ^ or W or Spacebar
 - Made in HTML/CSS/JS
 - Run by going to https://pokeglitched.github.io/the-last-bell
 
+Additional Software Used / Inspo Places
+- Pinterest for Imagery
+- Kleki for textures
+- Piskel for rest of the textures and animations
+
 ## AI Declaration
 In this project, I used AI to ...
 - teach me KAPLAY (first time).
