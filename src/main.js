@@ -204,7 +204,7 @@ function deleteEverything() {
 
 k.onClick("startButton", () => {
     deleteEverything()
-    currentLevel = 9 //CHANGE LEVEL HERE FOR PLAYTESTING
+    currentLevel = 0 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
 })
 
