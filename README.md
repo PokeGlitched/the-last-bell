@@ -1,5 +1,5 @@
 # The Last Bell
-See them one last time before the last bell. After all, after going far away, there's no going back, right?
+Tell them before the last bell.
 Inspired by The One that Got Away (The song and the people)
 
 By Pokeglitched
