@@ -15,7 +15,7 @@ import { platform } from "node:os"
 const allLevels = [level1, level2, level3, level4, level5, level6, level7, level8, level9, level10]
 //#endregion
 let levelData = []
-
+const tileSize = 40
 for (let i = 0; i < allLevels.length; i++) {
     let currentLevelData = allLevels[i].split("\n")
     levelData.push(currentLevelData)
@@ -28,8 +28,8 @@ const horzSpeed = 150
 const jumpForce = 500
 const gravity = 1200
 const canvas = {
-    width: 1280,
-    height: 720
+    width: 32 * tileSize,
+    height: 18 * tileSize
 }
 let isTransition = false
 const allDialogs = [
@@ -376,16 +376,16 @@ async function loadLevel() {
             for (let j = 0; j < levelData[currentLevel][i].length; j++) {
                 let currentChar = levelData[currentLevel][i][j]
                 if (currentChar === "o") {
-                    createPlatform(j * 40, i * 40)
+                    createPlatform(j * tileSize, i * tileSize)
                 } if (currentChar === "K") {
-                    key.pos = k.vec2(j * 40, i * 40)
+                    key.pos = k.vec2(j * tileSize, i * tileSize)
                 } if (currentChar === "D") {
-                    createDoor(j * 40, i * 40)
+                    createDoor(j * tileSize, i * tileSize)
                 } else if (currentChar === "P") {
-                    player.pos = k.vec2(j * 40, i * 40)
+                    player.pos = k.vec2(j * tileSize, i * tileSize)
                     player.vel = k.vec2(0, 0)
                 } else if (currentChar === "E") {
-                    endZone.pos = k.vec2(j * 40, i * 40)
+                    endZone.pos = k.vec2(j * tileSize, i * tileSize)
                 }
             }
             }
