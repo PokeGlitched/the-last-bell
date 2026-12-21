@@ -73,6 +73,8 @@ loadSprite("player", "sprites/characterSprites.png", {
 
 loadSprite("key", "sprites/key.png")
 
+loadSprite("exit", "sprites/exit.png")
+
 loadSprite("door", "sprites/door.png")
 
 loadSprite("concrete", "sprites/concrete.png", {
@@ -169,10 +171,9 @@ function createDoor(x, y){
 }
 
 const endZone = k.add([
-    k.rect(40, 40),
+    k.sprite("exit"),
     k.pos(100, 400),
     k.area(),
-    k.color(184, 92, 92),
 ])
 //#endregion
 //#region level maker
@@ -195,7 +196,7 @@ function deleteEverything() {
         allDoors[i].destroy()
     }
     
-    endZone.pos = k.vec2(-endZone.width - 10, 800)
+    endZone.pos = k.vec2(100, 800)
     key.pos = k.vec2(100, 800)
     player.pos = k.vec2(-endZone.width - 10, 800)
     player.vel = k.vec2(0, 0)
@@ -263,8 +264,8 @@ function loadStartScreen() {
         k.pos(540, 430),
         "startScreen"
     ])
-    endZone.pos = k.vec2(-endZone.width - 10, 0)
-    key.pos = k.vec2(-key.width - 10, 0)
+    endZone.pos = k.vec2(900, 1000)
+    key.pos = k.vec2(0, 1000)
     player.pos = k.vec2(0, canvas.height + 10)
 }
 
