@@ -67,7 +67,16 @@ const player = k.add([
     "player"
 ])
 
-loadSprite("player", "sprites/characterSprites.png")
+loadSprite("player", "sprites/characterSprites.png", {
+    sliceX: 8,
+    sliceY: 1,
+    anims: {
+        idle: { from: 0, to: 1, speed: 2, loop: true },
+        run:  { from: 2, to: 3, speed: 4, loop: true },
+        jump: 4,
+        fall: 5,
+    },
+});
 //#endregion
 //#region movement
 player.onUpdate(() => {
