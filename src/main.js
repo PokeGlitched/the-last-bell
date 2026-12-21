@@ -59,7 +59,7 @@ const fadeOut = k.add([
 k.setGravity(gravity)
 
 loadSprite("player", "sprites/characterSprites.png", {
-    sliceX: 8,
+    sliceX: 6,
     sliceY: 1,
     anims: {
         idle: { from: 0, to: 1, speed: 2, loop: true },
@@ -70,7 +70,7 @@ loadSprite("player", "sprites/characterSprites.png", {
 });
 
 const player = k.add([
-    k.sprite("player", {anim: idle}),
+    k.sprite("player", {anim: "idle"}),
     k.pos(100, 400),
     k.area(),
     k.body({jumpForce: jumpForce}),
@@ -379,6 +379,24 @@ k.onUpdate(() => {
     if (player.pos.x + player.width > canvas.width) {
         player.pos.x = canvas.width - player.width
         player.vel.x = 0
+    }
+    if (player.vel.x === 0) {
+        player.play("idle")
+    } else if (player.vel.x > 0) {
+        player.flipX = false
+        player.play("run")
+    } else if (player.vel.x < 0) {
+        player.flipX = true
+        player.play("run")
+    }
+
+    if (player.vel.y === 0) {
+        return
+    } else if (player.vel.y > 0) {
+        player.play("jump")
+    } else if (player.vel.y < 0) {
+        player.flipX = true
+        player.play("fall")
     }
 })
 //#endregion
