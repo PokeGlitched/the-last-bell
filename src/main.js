@@ -148,7 +148,7 @@ function deleteEverything() {
 
 k.onClick("startButton", () => {
     deleteEverything()
-    currentLevel = 9 //CHANGE LEVEL HERE FOR PLAYTESTING
+    currentLevel = 0 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
 })
 
@@ -248,7 +248,7 @@ async function addStoryText(input, x, y) {
 
 async function loadLevel() {
     if (isTransition) return; else isTransition = true
-    fade()
+    await fade()
     for (let i = 0; i < levelData[currentLevel].length; i++) {
             for (let j = 0; j < levelData[currentLevel][i].length; j++) {
                 let currentChar = levelData[currentLevel][i][j]
@@ -345,17 +345,19 @@ async function fade() {
     )
 }
 
-endZone.onCollide("player", () => {
+async function endZoneStuff() {
     deleteEverything()
-    fade()
+    await fade()
     if (currentLevel === allLevels.length - 1) {
         loadEndScreen()
     } else {
         currentLevel += 1
         loadLevel()
     }
-    
-})
+}
+
+endZone.onCollide("player", endZoneStuff())
+
 //#endregion
 //#region update
 k.onUpdate(() => {
