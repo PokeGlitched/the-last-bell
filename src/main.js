@@ -120,6 +120,17 @@ player.onUpdate(() => {
             currentAnimation = "idle"
         }
     }
+
+    if (player.vel.y === 0) {
+        return
+    } else if (player.vel.y < 0) {
+        player.play("jump")
+        currentAnimation = "jump"
+    } else if (player.vel.y > 0) {
+        player.flipX = true
+        player.play("fall")
+        currentAnimation = "fall"
+    }
     })
 
 k.onKeyPress(["space", "w", "up"], () => {
@@ -492,17 +503,6 @@ k.onUpdate(() => {
     if (player.pos.x + player.width > canvas.width) {
         player.pos.x = canvas.width - player.width
         player.vel.x = 0
-    }
-
-    if (player.vel.y === 0) {
-        return
-    } else if (player.vel.y < 0) {
-        player.play("jump")
-        currentAnimation = "jump"
-    } else if (player.vel.y > 0) {
-        player.flipX = true
-        player.play("fall")
-        currentAnimation = "fall"
     }
 })
 //#endregion
