@@ -64,8 +64,8 @@ loadSprite("player", "sprites/characterSprites.png", {
     anims: {
         idle: { from: 0, to: 1, speed: 2, loop: true },
         run:  { from: 2, to: 3, speed: 4, loop: true },
-        jump: 4,
-        fall: 5,
+        jump: { from: 4, to: 4, speed: 4, loop: true },
+        fall: { from: 5, to: 5, speed: 5, loop: true },
     },
 });
 
@@ -81,10 +81,16 @@ const player = k.add([
 player.onUpdate(() => {
     if (k.isKeyDown(["left", "a"])) {
         player.move(-horzSpeed, 0)
+        player.flipX = true
+        player.play("run", {speed: 30, loop: true})
     } else if (k.isKeyDown(["right", "d"])) {
         player.move(horzSpeed, 0)
+        player.flipX = false
+        player.play("run", {speed: 30, loop: true})
+    } else {
+        player.play("idle")
     }
-})
+    })
 
 k.onKeyPress(["space", "w", "up"], () => {
     if (player.isGrounded()) {
@@ -379,15 +385,6 @@ k.onUpdate(() => {
     if (player.pos.x + player.width > canvas.width) {
         player.pos.x = canvas.width - player.width
         player.vel.x = 0
-    }
-    if (player.vel.x === 0) {
-        player.play("idle")
-    } else if (player.vel.x > 0) {
-        player.flipX = false
-        player.play("run")
-    } else if (player.vel.x < 0) {
-        player.flipX = true
-        player.play("run")
     }
 
     if (player.vel.y === 0) {
