@@ -191,6 +191,10 @@ function deleteEverything() {
             for (let i = 0; i < allendScreenMats.length; i++) {
                 allendScreenMats[i].destroy()
     }
+    let allcontrolScreenMats = k.get("controlScreen")
+            for (let i = 0; i < allcontrolScreenMats.length; i++) {
+                allcontrolScreenMats[i].destroy()
+    }
     let allDoors = k.get("door")
     for (let i = 0; i < allDoors.length; i++) {
         allDoors[i].destroy()
@@ -206,6 +210,11 @@ k.onClick("startButton", () => {
     deleteEverything()
     currentLevel = 0 //CHANGE LEVEL HERE FOR PLAYTESTING
     loadLevel()
+})
+
+k.onClick("controlsButton", () => {
+    deleteEverything()
+    loadControlScreen()
 })
 
 k.onClick("endButton", () => {
@@ -252,6 +261,14 @@ function loadStartScreen() {
         "startButton",
         "startScreen"
     ])
+    let controlBTN = k.add([
+        k.rect(200, 60, {radius: 10}),
+        k.pos(540, 510),
+        k.area(),
+        k.color(75, 80, 95),
+        "controlsButton",
+        "startScreen"
+    ])
     
     k.add([
         k.text("Begin?", {
@@ -263,6 +280,65 @@ function loadStartScreen() {
         k.color(190, 190, 185),
         k.pos(540, 430),
         "startScreen"
+    ])
+
+    k.add([
+        k.text("Controls?", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: 200,
+        }),
+        k.color(190, 190, 185),
+        k.pos(540, 530),
+        "startScreen"
+    ])
+    endZone.pos = k.vec2(900, 1000)
+    key.pos = k.vec2(0, 1000)
+    player.pos = k.vec2(0, canvas.height + 10)
+}
+
+function loadControlScreen() {
+    k.add([
+        k.text("Controls", {
+            size: 72,
+            letterSpacing: 8,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 250),
+        k.color(190, 190, 185),
+        "controlScreen"
+    ])
+    k.add([
+        k.text("Left/Right or A/D to move. Space, W, or Up to jump.", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: canvas.width,
+        }),
+        k.pos(0, 330),
+        k.color(190, 190, 185),
+        "controlScreen"
+    ])
+    let startBTN = k.add([
+        k.rect(200, 60, {radius: 10}),
+        k.pos(540, 410),
+        k.area(),
+        k.color(75, 80, 95),
+        "startButton",
+        "controlScreen"
+    ])
+    k.add([
+        k.text("Menu?", {
+            size: 24,
+            letterSpacing: 4,
+            align: "center",
+            width: 200,
+        }),
+        k.color(190, 190, 185),
+        k.pos(540, 430),
+        "controlScreen"
     ])
     endZone.pos = k.vec2(900, 1000)
     key.pos = k.vec2(0, 1000)
