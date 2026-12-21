@@ -346,9 +346,8 @@ async function fade() {
 }
 
 async function endZoneStuff() {
-    deleteEverything()
-    await fade()
     if (currentLevel === allLevels.length - 1) {
+        await fade()
         loadEndScreen()
     } else {
         currentLevel += 1
