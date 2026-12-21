@@ -133,10 +133,9 @@ const key = k.add([
         "key"
     ])
 
-function createDoor(x, y, width, height){
+function createDoor(x, y){
     k.add([
         k.sprite("door"),
-        k.rect(width, height),
         k.pos(x, y),
         k.area(),
         k.body({isStatic: true}),
