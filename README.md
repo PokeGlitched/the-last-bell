@@ -53,3 +53,8 @@ DISCLAIMER(S)
 ## Screenies
 ![Title Screen](public/screenies/titleScreen.png)
 ![Level 1](<public/screenies/level1.png>)
+
+## Known Issues
+- Sometimes the player just disappears in practice and IDK how to fix it as it only happens once in a blue moon.
+- Textures sometime flash in when fading is happening.
+- (Might just be my old computer for this one) Arrows Keys sometimes stop registering in the middle of moving, but WAD and Spacebar have never failed.
