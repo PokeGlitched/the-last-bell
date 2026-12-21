@@ -16,6 +16,11 @@ Hello! This is my first story-led platformer. I tried to incorporate a good stor
 
 I made this game for week 8 of Terra, where the theme was Far-Away.
 
+## Controls
+Left: <- or A
+Right: -> or D
+Jump: ^ or W or Spacebar
+
 ## Tech
 - Made in HTML/CSS/JS
 - Run by going to https://pokeglitched.github.io/the-last-bell
