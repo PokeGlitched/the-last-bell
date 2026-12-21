@@ -248,14 +248,7 @@ async function addStoryText(input, x, y) {
 
 async function loadLevel() {
     if (isTransition) return; else isTransition = true
-    await k.tween(
-        fadeOut.opacity,
-        1,
-        0.2,
-        (value) => fadeOut.opacity = value,
-        k.easings.easeOutQuad
-    )
-    
+    fade()
     for (let i = 0; i < levelData[currentLevel].length; i++) {
             for (let j = 0; j < levelData[currentLevel][i].length; j++) {
                 let currentChar = levelData[currentLevel][i][j]
@@ -273,14 +266,6 @@ async function loadLevel() {
                 }
             }
             }
-    await k.tween(
-        fadeOut.opacity,
-        0,
-        0.2,
-        (value) => fadeOut.opacity = value,
-        k.easings.easeOutQuad
-    )
-
     await addStoryText(allDialogs[currentLevel][0], allDialogs[currentLevel][1], allDialogs[currentLevel][2])
     isTransition = false
 }
@@ -342,16 +327,27 @@ key.onCollide("player", () => {
     }
 })
 
+async function fade() {
+    await k.tween(
+        fadeOut.opacity,
+        1,
+        0.2,
+        (value) => fadeOut.opacity = value,
+        k.easings.easeOutQuad
+    )
+
+    await k.tween(
+        fadeOut.opacity,
+        0,
+        0.2,
+        (value) => fadeOut.opacity = value,
+        k.easings.easeOutQuad
+    )
+}
+
 endZone.onCollide("player", () => {
-    let allPlats = k.get("platform")
-    let allDoors = k.get("door")
-    for (let i = 0; i < allPlats.length; i++) {
-        allPlats[i].destroy()
-    }
-    for (let i = 0; i < allDoors.length; i++) {
-        allDoors[i].destroy()
-    }
-   
+    deleteEverything()
+    fade()
     if (currentLevel === allLevels.length - 1) {
         loadEndScreen()
     } else {
