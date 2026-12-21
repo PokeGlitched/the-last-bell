@@ -75,6 +75,15 @@ loadSprite("key", "sprites/key.png")
 
 loadSprite("door", "sprites/door.png")
 
+loadSprite("concrete", "sprites/concrete.png", {
+    sliceX: 3,
+    sliceY: 1,
+    anims: {
+        "worn": 0,
+        "new": 1,
+        "cracked": 2
+    }
+})
 
 const player = k.add([
     k.sprite("player", {anim: "idle"}),
@@ -115,15 +124,28 @@ k.onKeyPress(["space", "w", "up"], () => {
 })
 //#endregion
 //#region level creation funcs
-function createPlatform(x, y, width, height) {
-    k.add([
-        k.rect(width, height),
+function createPlatform(x, y) {
+    let currentPlat = k.add([
+        k.sprite("concrete"),
         k.pos(x, y),
         k.area(),
         k.body({isStatic: true}),
-        k.color(75, 80, 95),
+        k.rotate(),
         "platform"
     ])
+
+    let spriteOdds = Math.round(Math.random() * 100)
+
+    if (odds > 90) {
+        currentPlat.play("cracked")
+    } else if (odds > 70) {
+        currentPlat.play("new")
+    } else {
+        currentPlat.play("worn")
+    }
+
+    let rotateOdds = (Math.round(Math.random() * 4)) * 90
+    currentPlat.angle = rotateOdds
 }
 
 const key = k.add([
