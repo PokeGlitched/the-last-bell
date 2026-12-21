@@ -5,11 +5,16 @@ Inspired by The One that Got Away (The song and the people)
 By Pokeglitched
 
 
-## About
+## About (GAME)
 May of senior year. You're staying in the east, they're going out west. Don't lost them before they go too faraway.
 
-This is a game about a special type of loss. It's the kind that you never feel coming until the times are finally over.
+This is a game about last chances, about things that were almost never said. Don't let chances slip before they're gone forever.
 Dedicated to BRMS class of '26 (it was peak)
+
+## About (REAL-LIFE SIDE)
+Hello! This is my first story-led platformer. I tried to incorporate a good story, but I didn't reall have time to write one out fully before the end of the week. As such, in 10 short levels, I tried to convey a nice, concise story (my ELA teachers from the past are frowning right now).
+
+I made this game for week 8 of Terra, where the theme was Far-Away.
 
 ## Tech
 - Made in HTML/CSS/JS
