@@ -62,10 +62,10 @@ loadSprite("player", "sprites/characterSprites.png", {
     sliceX: 6,
     sliceY: 1,
     anims: {
-        idle: { from: 0, to: 1, speed: 2, loop: true },
-        run:  { from: 2, to: 3, speed: 4, loop: true },
-        jump: { from: 4, to: 4, speed: 4, loop: true },
-        fall: { from: 5, to: 5, speed: 5, loop: true },
+        "idle": { from: 0, to: 1, speed: 2, loop: true },
+        "run":  { from: 2, to: 3, speed: 4, loop: true },
+        "jump": { from: 4, to: 4, speed: 4, loop: true },
+        "fall": { from: 5, to: 5, speed: 5, loop: true },
     },
 });
 
@@ -389,9 +389,9 @@ k.onUpdate(() => {
 
     if (player.vel.y === 0) {
         return
-    } else if (player.vel.y > 0) {
-        player.play("jump")
     } else if (player.vel.y < 0) {
+        player.play("jump")
+    } else if (player.vel.y > 0) {
         player.flipX = true
         player.play("fall")
     }
