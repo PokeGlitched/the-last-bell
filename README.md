@@ -31,3 +31,5 @@ DISCLAIMER(S)
 - After that incident, I never copied fully AI-generated code again.
 
 ## Screenies
+![Title Screen](public/screenies/titleScreen.png)
+![Level 1](<public/screenies/level1.png>)
