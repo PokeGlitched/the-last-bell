@@ -25,6 +25,12 @@ Jump: ^ or W or Spacebar
 - Make it to the stairs to get to the next exit
 - Key opens up all of the crates/trapdoor/whatever
 
+## Game Details
+- 10 Levels
+- Made in KAPLAY
+- 5-15 minutes of gameplay (funny how little time you can enjoy this for [unless you play again which you totally should])
+
+
 ## Tech
 - Made in HTML/CSS/JS
 - Run by going to https://pokeglitched.github.io/the-last-bell
