@@ -392,11 +392,11 @@ async function loadLevel() {
             for (let j = 0; j < levelData[currentLevel][i].length; j++) {
                 let currentChar = levelData[currentLevel][i][j]
                 if (currentChar === "o") {
-                    createPlatform(j * 40, i * 40, 40, 40)
+                    createPlatform(j * 40, i * 40)
                 } if (currentChar === "K") {
                     key.pos = k.vec2(j * 40, i * 40)
                 } if (currentChar === "D") {
-                    createDoor(j * 40, i * 40, 40, 40)
+                    createDoor(j * 40, i * 40)
                 } else if (currentChar === "P") {
                     player.pos = k.vec2(j * 40, i * 40)
                     player.vel = k.vec2(0, 0)
