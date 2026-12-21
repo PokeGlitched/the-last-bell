@@ -71,6 +71,11 @@ loadSprite("player", "sprites/characterSprites.png", {
     },
 });
 
+loadSprite("key", "sprites/key.png")
+
+loadSprite("door", "sprites/door.png")
+
+
 const player = k.add([
     k.sprite("player", {anim: "idle"}),
     k.pos(100, 400),
@@ -122,20 +127,20 @@ function createPlatform(x, y, width, height) {
 }
 
 const key = k.add([
-        k.rect(40, 40),
+        k.sprite("key"),
         k.pos(200, 400),
         k.area(),
-        k.color(255, 215, 0),
         "key"
     ])
 
 function createDoor(x, y, width, height){
     k.add([
+        k.sprite("door"),
         k.rect(width, height),
         k.pos(x, y),
         k.area(),
         k.body({isStatic: true}),
-        k.color(120, 75, 40),
+        
         "door"
     ])
 }
