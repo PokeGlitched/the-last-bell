@@ -21,6 +21,10 @@ Left: <- or A
 Right: -> or D
 Jump: ^ or W or Spacebar
 
+## Game Info (that I lowk never said)
+- Make it to the stairs to get to the next exit
+- Key opens up all of the crates/trapdoor/whatever
+
 ## Tech
 - Made in HTML/CSS/JS
 - Run by going to https://pokeglitched.github.io/the-last-bell
