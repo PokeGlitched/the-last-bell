@@ -130,6 +130,7 @@ const key = k.add([
         k.sprite("key"),
         k.pos(200, 400),
         k.area(),
+        k.anchor("center"),
         "key"
     ])
 
@@ -172,7 +173,7 @@ function deleteEverything() {
     }
     
     endZone.pos = k.vec2(-endZone.width - 10, 800)
-    key.pos = k.vec2(-key.width - 10, 800)
+    key.pos = k.vec2(100, 800)
     player.pos = k.vec2(-endZone.width - 10, 800)
     player.vel = k.vec2(0, 0)
 }
